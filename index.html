@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Love Affair Statistics - Frequency Polygon & Ogive</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:linear-gradient(270deg,#ff9a9e,#fad0c4,#fbc2eb,#a6c1ee);
+background-size:800% 800%;
+animation:bgMove 15s infinite alternate;
+color:#222;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%}
+100%{background-position:100% 50%}
+}
+
+header{
+text-align:center;
+padding:30px;
+font-size:32px;
+font-weight:bold;
+color:white;
+}
+
+.container{
+width:85%;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:25px;
+margin-top:25px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+h2{
+margin-bottom:10px;
+color:#444;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+th,td{
+border:1px solid #ddd;
+padding:10px;
+text-align:center;
+}
+
+th{
+background:#ff6f91;
+color:white;
+}
+
+.code{
+background:#111;
+color:#00ff9c;
+padding:15px;
+margin-top:10px;
+font-family:monospace;
+white-space:pre-wrap;
+border-radius:8px;
+}
+
+button{
+background:#ff6f91;
+color:white;
+border:none;
+padding:10px 18px;
+border-radius:6px;
+margin-top:15px;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+background:#ff3b6f;
+}
+
+.hidden{
+display:none;
+}
+
+.graph{
+font-family:monospace;
+background:#f4f4f4;
+padding:15px;
+margin-top:10px;
+border-radius:8px;
+}
+
+.heart{
+position:fixed;
+color:red;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:0}
+50%{opacity:1}
+100%{transform:translateY(-10vh);opacity:0}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+❤️ Love Affair Statistics  
+Frequency Polygon & Ogive
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Story</h2>
+
+<p>
+Imagine students in Parul University AI-ML department.
+Someone secretly collected data:
+</p>
+
+<p><b>"How many proposals B.Tech boys gave before getting a girlfriend?"</b></p>
+
+<table>
+
+<tr>
+<th>Proposals Given</th>
+<th>Number of Students</th>
+</tr>
+
+<tr><td>0–2</td><td>2</td></tr>
+<tr><td>2–4</td><td>5</td></tr>
+<tr><td>4–6</td><td>8</td></tr>
+<tr><td>6–8</td><td>7</td></tr>
+<tr><td>8–10</td><td>5</td></tr>
+<tr><td>10–12</td><td>3</td></tr>
+
+</table>
+
+</div>
+
+<div class="card">
+
+<h2>Student Categories 😆</h2>
+
+<table>
+
+<tr><th>Student Type</th><th>Description</th></tr>
+
+<tr><td>0–2 proposals</td><td>Lucky boys</td></tr>
+<tr><td>4–6 proposals</td><td>Average struggler</td></tr>
+<tr><td>8–10 proposals</td><td>Emotional damage</td></tr>
+<tr><td>10+ proposals</td><td>Legendary simp</td></tr>
+
+</table>
+
+</div>
+
+<div class="card">
+
+<h2>Frequency Polygon</h2>
+
+<p>
+Frequency Polygon is a line graph showing frequency distribution.
+We calculate midpoints first.
+</p>
+
+<div class="code">
+Midpoint = (Lower Limit + Upper Limit) / 2
+</div>
+
+<table>
+
+<tr>
+<th>Class Interval</th>
+<th>Frequency</th>
+<th>Midpoint</th>
+</tr>
+
+<tr><td>0–2</td><td>2</td><td>1</td></tr>
+<tr><td>2–4</td><td>5</td><td>3</td></tr>
+<tr><td>4–6</td><td>8</td><td>5</td></tr>
+<tr><td>6–8</td><td>7</td><td>7</td></tr>
+<tr><td>8–10</td><td>5</td><td>9</td></tr>
+<tr><td>10–12</td><td>3</td><td>11</td></tr>
+
+</table>
+
+<button onclick="showPolygon()">Show Frequency Polygon</button>
+
+<div id="polygon" class="graph hidden">
+
+Frequency
+
+8 |        /\  
+7 |       /  \  
+5 |     /      \  
+3 |   /         \  
+2 |  /  
+-------------------------
+1 3 5 7 9 11
+Proposals
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Ogive (Cumulative Love Curve)</h2>
+
+<p>
+Ogive shows cumulative frequency.
+It tells total students up to a certain value.
+</p>
+
+<table>
+
+<tr>
+<th>Proposals</th>
+<th>Frequency</th>
+<th>Cumulative Frequency</th>
+</tr>
+
+<tr><td>0–2</td><td>2</td><td>2</td></tr>
+<tr><td>2–4</td><td>5</td><td>7</td></tr>
+<tr><td>4–6</td><td>8</td><td>15</td></tr>
+<tr><td>6–8</td><td>7</td><td>22</td></tr>
+<tr><td>8–10</td><td>5</td><td>27</td></tr>
+<tr><td>10–12</td><td>3</td><td>30</td></tr>
+
+</table>
+
+<button onclick="showOgive()">Show Ogive Graph</button>
+
+<div id="ogive" class="graph hidden">
+
+Students
+
+30 |             *
+27 |           *
+22 |         *
+15 |      *
+ 7 |   *
+ 2 | *
+-------------------------
+2 4 6 8 10 12
+Proposals
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Professor Conclusion</h2>
+
+<p>
+Frequency Polygon shows most students succeed after <b>4–6 proposals</b>.
+</p>
+
+<p>
+Ogive shows <b>50% students succeed before 6 proposals</b>.
+</p>
+
+<p>
+Statistics proves rejection is normal 😂
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+function showPolygon(){
+document.getElementById("polygon").classList.toggle("hidden")
+}
+
+function showOgive(){
+document.getElementById("ogive").classList.toggle("hidden")
+}
+
+/* Floating hearts animation */
+
+for(let i=0;i<20;i++){
+let heart=document.createElement("div")
+heart.innerHTML="❤️"
+heart.className="heart"
+heart.style.left=Math.random()*100+"%"
+heart.style.animationDuration=(4+Math.random()*4)+"s"
+document.body.appendChild(heart)
+}
+
+</script>
+
+</body>
+</html>
+
